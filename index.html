@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <p id="text"></p>
+    <input type="text" id="input" autofocus>
+
+    <style>
+        body {
+            background: rgb(33, 33, 33);
+            height: 100vh;
+            margin: 0;
+
+            display: flex;
+            text-align: justify;
+            align-items: center;
+        }
+
+        p {
+            font-family: "Roboto Mono", monospace;
+            font-size: 35px;
+            padding: 50px;
+            color: rgb(120, 120, 120);
+
+            /* width: 80%; */
+            line-height: 1.5;
+
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        #input{
+            opacity: 0;
+            position: absolute;
+        }
+
+        .correct {
+            color: rgb(222, 172, 20);
+        }
+
+        .wrong{
+            color: rgb(227, 51, 51);
+        }
+    </style>
+
+
+    <script>
+        
+        const text = "morning light drifted across quiet hills while travelers carried heavy bags through narrow streets children laughed beside small gardens and old musicians played gentle songs near crowded markets everyone searched for simple moments of peace during the long summer festival before evening winds arrived bringing cooler air acrossthe valley";
+
+        const textContainer = document.getElementById("text")
+
+        text.split("").forEach(letter => {
+            const span = document.createElement("span");
+            span.innerText = letter;
+            textContainer.appendChild(span)
+        })
+
+        
+
+        const spans = document.querySelectorAll("#text span");
+        const input = document.getElementById("input")
+
+        document.addEventListener("click", () =>{
+            input.focus();
+        })
+
+        input.addEventListener("input", () => {
+            const typed = input.value;
+
+            spans.forEach((span, index) => {
+                const letter = typed[index];
+
+                span.classList.remove("correct", "wrong");
+
+                if(letter==null) return;
+
+                if(letter === span.innerText){
+                    span.classList.add("correct")
+                }
+                else{
+                    span.classList.add("wrong")
+                }
+            })
+        })
+        
+
+
+    </script>
+
+</body>
+
+</html>
